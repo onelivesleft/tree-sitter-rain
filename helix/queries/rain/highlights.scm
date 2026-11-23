@@ -31,7 +31,7 @@
 ["if" "else" "then" "case" "is" "not"] @keyword.control.conditional
 ["while" "for" "loop"] @keyword.control.repeat
 ["return" "yield" "fail"] @keyword.control.return
-["break" "continue" "defer"] @keyword.control
+["break" "continue" "defer" "with"] @keyword.control
 ["and" "or" "in"] @keyword.operator
 ["struct" "union" "enum" "flags"] @keyword.storage.type
 ["module" "program" "shader" "interface" "implements"] @keyword.storage.modifier

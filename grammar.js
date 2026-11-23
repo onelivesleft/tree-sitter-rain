@@ -52,6 +52,7 @@ module.exports = grammar({
 
   conflicts: $ => [
     [$._names, $._primary],
+    [$._with_name, $.with_statement],
     [$.procedure],
     [$._primary, $.variadic],
     [$._primary, $.qualified_name],
@@ -95,7 +96,10 @@ module.exports = grammar({
     arena_block: $ => seq($.arena, $.block),
     arena: $ => seq('`', field('name', $.identifier)),
 
-    _names: $ => sep1(seq(optional('*'), choice($.identifier, $.operator_name, $.qualified_name)), ','),
+    _names: $ => sep1(seq(optional('*'), choice($.identifier, $._with_name, $.operator_name, $.qualified_name)), ','),
+
+    // with is a name too where no name follows it (a variable, with := 3)
+    _with_name: $ => alias('with', $.identifier),
 
     // operator+, operator==, operator«», operator[], operator?: an operator's procedure.
     operator_name: _ => token(seq('operator', choice(
@@ -241,8 +245,9 @@ module.exports = grammar({
 
     yield_statement: $ => prec.right(seq('yield', sep1($._expression, ','), optional(seq('#remove', $.block)))),
 
-    // #with x := f(), or #with scratch.rewind()
-    with_statement: $ => seq('#with', choice($.variable_declaration, $._expression)),
+    // with x := f(), or with scratch.rewind(): to its block's end, at the
+    // block's start; or with f() { ... }, to the end of a block of its own
+    with_statement: $ => prec.right(seq('with', choice($.variable_declaration, $._expression), optional(field('body', $.block)))),
 
     compile_if: $ => prec.right(seq(
       '#if',
@@ -304,6 +309,7 @@ module.exports = grammar({
 
     _primary: $ => choice(
       $.identifier,
+      $._with_name,
       $.number,
       $.string,
       $.raw_string,
@@ -341,7 +347,7 @@ module.exports = grammar({
     // an array's elements as arguments: f(items..)
     spread: $ => seq($._expression, '..'),
 
-    named_argument: $ => seq(field('name', $.identifier), ':', field('value', choice($._expression, $.spread))),
+    named_argument: $ => seq(field('name', choice($.identifier, $._with_name)), ':', field('value', choice($._expression, $.spread))),
 
     index_expression: $ => prec(PREC.postfix, seq(
       field('object', $._primary),

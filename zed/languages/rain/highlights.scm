@@ -68,7 +68,7 @@
 
 [
   "if" "else" "then" "case" "is" "not" "while" "for" "loop" "return" "yield"
-  "fail" "break" "continue" "defer" "and" "or" "in" "struct" "union" "enum"
+  "fail" "break" "continue" "defer" "with" "and" "or" "in" "struct" "union" "enum"
   "flags" "module" "program" "shader" "interface" "implements"
 ] @keyword
 
