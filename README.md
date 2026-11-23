@@ -95,5 +95,5 @@ starts. That code is Rust, so installing the dev extension needs rustup. It
 uses `rain` from the PATH, or the compiler Zed's settings name:
 
 ```json
-"lsp": { "rain": { "binary": { "path": "C:/rain/build/rain.exe" } } }
+"lsp": { "rain": { "binary": { "path": "C:/rain/bin/rain.exe" } } }
 ```

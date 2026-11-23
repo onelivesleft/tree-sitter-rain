@@ -3,7 +3,7 @@
 //
 // The compiler is the one Zed's settings name, or else rain on the PATH:
 //
-//   "lsp": { "rain": { "binary": { "path": "C:/rain/build/rain.exe" } } }
+//   "lsp": { "rain": { "binary": { "path": "C:/rain/bin/rain.exe" } } }
 //
 // (arguments given there, if any, are used in place of -lsp).
 
@@ -28,7 +28,7 @@ impl zed::Extension for RainExtension {
             Some(path) => path,
             None => worktree.which("rain").ok_or_else(|| {
                 "rain isn't on the PATH: put it there, or name it in Zed's settings, \
-                 \"lsp\": { \"rain\": { \"binary\": { \"path\": \"C:/rain/build/rain.exe\" } } }"
+                 \"lsp\": { \"rain\": { \"binary\": { \"path\": \"C:/rain/bin/rain.exe\" } } }"
                     .to_string()
             })?,
         };
