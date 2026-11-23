@@ -247,7 +247,15 @@ module.exports = grammar({
 
     // with x := f(), or with scratch.rewind(): to its block's end, at the
     // block's start; or with f() { ... }, to the end of a block of its own
-    with_statement: $ => prec.right(seq('with', choice($.variable_declaration, $._expression), optional(field('body', $.block)))),
+    with_statement: $ => prec.right(seq(
+      'with',
+      sep1(choice($.variable_declaration, $._expression), seq(',', optional($._newline))),   // (several: with a := f(),⏎ b := g(a) { ... })
+      optional(seq(
+        field('body', $.block),
+        // what's done when one fails: else if name { ... } (TODO 102)
+        optional(seq('else', field('alternative', choice($.if_statement, $.block)))),
+      )),
+    )),
 
     compile_if: $ => prec.right(seq(
       '#if',
