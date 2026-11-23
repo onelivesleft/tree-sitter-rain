@@ -142,8 +142,8 @@ module.exports = grammar({
     expression_statement: $ => prec.right(seq($._expression, repeat($.directive), optional($.notes))),
 
     // What a declaration, an assignment or a return can be given: an
-    // expression, or an if or a block whose way through gives the value.
-    _value: $ => choice($._expression, $.if_statement, $.block),
+    // expression, or an if, an #if or a block whose way through gives the value.
+    _value: $ => choice($._expression, $.if_statement, $.compile_if, $.block),
 
     // if c { }, if c then s, if c (a line's end) s; or a switch, if x is {
     // case ...: }, whose cases are its body; then else.
@@ -494,8 +494,13 @@ module.exports = grammar({
 
     _spaced_arguments: $ => seq('(', sep(choice($._expression, $.named_argument), ','), ')'),
 
-    // #foreign libc: a procedure from a library, named.
-    foreign: $ => prec.right(seq('#foreign', optional(field('library', $.identifier)))),
+    // #foreign libc: a procedure from a library, named; and its C name if
+    // that's another, #foreign kernel "GetTickCount64" (or a raw string).
+    foreign: $ => prec.right(seq(
+      '#foreign',
+      optional(field('library', $.identifier)),
+      optional(field('name', choice($.string, $.raw_string))),
+    )),
 
     _directive_arguments: $ => seq(token.immediate('('), sep(choice($._expression, $.named_argument), ','), ')'),
 

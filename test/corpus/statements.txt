@@ -388,3 +388,96 @@ Draw_GL :: module implements Draw_Renderer.Renderer {
         (expression_statement
           (import
             (identifier)))))))
+
+================================================================================
+An #if that gives a value, its #elseif on the next line
+================================================================================
+
+Count :: #if WIDE { i64 } #else { i32 }
+text = #if V == bool {
+    "true"
+}
+#elseif #type_kind(V) == .STRING {
+    value
+}
+#else {
+    ""
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (identifier)
+    (compile_if
+      (identifier)
+      (block
+        (expression_statement
+          (identifier)))
+      (block
+        (expression_statement
+          (identifier)))))
+  (assignment
+    (identifier)
+    (compile_if
+      (binary_expression
+        (identifier)
+        (identifier))
+      (block
+        (expression_statement
+          (string
+            (string_content))))
+      (binary_expression
+        (directive
+          (directive_name)
+          (arguments
+            (identifier)))
+        (enum_value
+          (identifier)))
+      (block
+        (expression_statement
+          (identifier)))
+      (block
+        (expression_statement
+          (string))))))
+
+================================================================================
+A #foreign's C name, as a string or a raw string
+================================================================================
+
+kernel :: #system_library #"kernel32"#
+ticks :: (-> u64) #foreign kernel #"GetTickCount64"#
+put :: (c: i32 -> i32) #foreign libc "putchar"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (identifier)
+    (directive
+      (directive_name)
+      (raw_string
+        (raw_string_content))))
+  (constant_declaration
+    (identifier)
+    (procedure
+      (parameters
+        (result
+          (identifier)))
+      (foreign
+        (identifier)
+        (raw_string
+          (raw_string_content)))))
+  (constant_declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))
+        (result
+          (identifier)))
+      (foreign
+        (identifier)
+        (string
+          (string_content))))))

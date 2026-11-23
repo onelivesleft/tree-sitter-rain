@@ -408,6 +408,10 @@
             "named": true
           },
           {
+            "type": "compile_if",
+            "named": true
+          },
+          {
             "type": "if_statement",
             "named": true
           }
@@ -963,6 +967,10 @@
             "named": true
           },
           {
+            "type": "compile_if",
+            "named": true
+          },
+          {
             "type": "if_statement",
             "named": true
           }
@@ -1484,6 +1492,20 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "string",
             "named": true
           }
         ]
@@ -2308,6 +2330,10 @@
           "named": true
         },
         {
+          "type": "compile_if",
+          "named": true
+        },
+        {
           "type": "if_statement",
           "named": true
         }
@@ -2513,6 +2539,10 @@
         },
         {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "compile_if",
           "named": true
         },
         {
@@ -2898,6 +2928,10 @@
           },
           {
             "type": "block",
+            "named": true
+          },
+          {
+            "type": "compile_if",
             "named": true
           },
           {
