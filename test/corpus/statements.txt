@@ -481,3 +481,26 @@ put :: (c: i32 -> i32) #foreign libc "putchar"
         (identifier)
         (string
           (string_content))))))
+
+================================================================================
+A distinct type's #base_operators, the base's operators it keeps
+================================================================================
+
+Duration :: i64 #base_operators(+, -, %, %%)
+Timestamp :: i64 #base_operators()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (identifier)
+    (identifier)
+    (base_operators
+      (operator)
+      (operator)
+      (operator)
+      (operator)))
+  (constant_declaration
+    (identifier)
+    (identifier)
+    (base_operators)))

@@ -107,13 +107,24 @@ module.exports = grammar({
       '«»', '[]', '?', '=', '%%', '++', '--', '<<<', '>>>',
     ))),
 
-    // name :: value, and name : type : value.
+    // name :: value, and name : type : value; a distinct type's
+    // #base_operators(+, -) after its base.
     constant_declaration: $ => prec.right(seq(
       field('name', $._names),
       choice('::', seq(':', field('type', $._expression), ':')),
       optional($.global),
       field('value', $._value),
+      repeat($.base_operators),
     )),
+
+    // #base_operators(+, -, %): the base type's operators a distinct type
+    // keeps (comparisons always), bare operators, not expressions.
+    base_operators: $ => seq(
+      '#base_operators',
+      token.immediate('('),
+      sep(alias(choice('+', '-', '*', '/', '%', '%%', '&', '|', '~', '<<', '>>', '<<<', '>>>', '++', '--'), $.operator), ','),
+      ')',
+    ),
 
     // #global: a name written bare by the modules that import it.
     global: _ => '#global',

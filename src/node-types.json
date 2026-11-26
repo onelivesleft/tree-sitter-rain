@@ -420,6 +420,21 @@
     }
   },
   {
+    "type": "base_operators",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "operator",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "binary_expression",
     "named": true,
     "fields": {
@@ -978,9 +993,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "base_operators",
+          "named": true
+        },
         {
           "type": "global",
           "named": true
@@ -3144,6 +3163,10 @@
     "named": false
   },
   {
+    "type": "#base_operators",
+    "named": false
+  },
+  {
     "type": "#c",
     "named": false
   },
@@ -3519,6 +3542,10 @@
   },
   {
     "type": "number",
+    "named": true
+  },
+  {
+    "type": "operator",
     "named": true
   },
   {

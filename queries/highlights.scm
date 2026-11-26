@@ -84,8 +84,9 @@
 (directive_name) @keyword.directive
 [
   "#if" "#elseif" "#else" "#unroll" "#with" "#inline" "#for" "#signature" "#import"
-  "#remove" "#libc" "#foreign" "#c"
+  "#remove" "#libc" "#foreign" "#c" "#base_operators"
 ] @keyword.directive
+(base_operators (operator) @operator)
 (global) @keyword.directive
 (count) @variable.builtin
 
