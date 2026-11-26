@@ -61,8 +61,9 @@
 (directive_name) @preproc
 [
   "#if" "#elseif" "#else" "#unroll" "#with" "#inline" "#for" "#signature" "#import"
-  "#remove" "#libc" "#foreign" "#c"
+  "#remove" "#libc" "#foreign" "#c" "#base_operators"
 ] @preproc
+(base_operators (operator) @operator)
 (global) @preproc
 (count) @variable.special
 
