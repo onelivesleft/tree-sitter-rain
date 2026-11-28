@@ -97,10 +97,10 @@ static bool scan_keyword(TSLexer *lexer, const char *word, bool parameters) {
   while (lexer->lookahead == ' ' || lexer->lookahead == '\t') { advance(lexer); }
   if (lexer->lookahead == '{' || (parameters && lexer->lookahead == '(')) { return true; }
   // module implements Draw_Renderer.Renderer { ... } (a module's parameters
-  // may come between, which the ( above takes)
+  // may come between, which the ( above takes), and module #notice X { ... }
   if (!parameters) { return false; }
-  const char *implements = "implements";
-  for (const char *c = implements; *c; c++) {
+  const char *follows = (lexer->lookahead == '#') ? "#notice" : "implements";
+  for (const char *c = follows; *c; c++) {
     if (lexer->lookahead != *c) { return false; }
     advance(lexer);
   }

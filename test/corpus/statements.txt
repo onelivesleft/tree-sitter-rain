@@ -563,6 +563,69 @@ Typing_Event :: union Event { key_down; typed }
           (identifier))))))
 
 ================================================================================
+A #notice after a declaration: a library's, a module's, a procedure's, a type's, a constant's
+================================================================================
+
+freetype :: #static_library "lib/freetype" #notice FREETYPE_NOTICE
+Fonts :: module #notice FREETYPE_NOTICE {
+    load :: (path: string)
+}
+draw :: (x: i64) #pure #notice FREETYPE_NOTICE {}
+Glyph :: struct { code: u32 } #notice FREETYPE_NOTICE
+TABLE :: 5 #notice FREETYPE_NOTICE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (identifier)
+    (directive
+      (directive_name)
+      (string
+        (string_content)))
+    (notice
+      (identifier)))
+  (constant_declaration
+    (identifier)
+    (module_type
+      (notice
+        (identifier))
+      (block
+        (constant_declaration
+          (identifier)
+          (procedure
+            (parameters
+              (parameter
+                (identifier)
+                (identifier))))))))
+  (constant_declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier)))
+      (directive
+        (directive_name))
+      (notice
+        (identifier))
+      (block)))
+  (constant_declaration
+    (identifier)
+    (struct_type
+      (block
+        (variable_declaration
+          (identifier)
+          (identifier))))
+    (notice
+      (identifier)))
+  (constant_declaration
+    (identifier)
+    (number)
+    (notice
+      (identifier))))
+
+================================================================================
 module is a name in a condition, before a block
 ================================================================================
 

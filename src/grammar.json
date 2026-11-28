@@ -514,6 +514,39 @@
               "type": "SYMBOL",
               "name": "base_operators"
             }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "notice"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "notice": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "#notice"
+          },
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
           }
         ]
       }
@@ -3380,6 +3413,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "c_directive"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "notice"
                 }
               ]
             }
@@ -4241,6 +4278,18 @@
                     ]
                   }
                 ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "notice"
               },
               {
                 "type": "BLANK"

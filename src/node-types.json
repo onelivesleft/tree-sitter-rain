@@ -987,6 +987,10 @@
         {
           "type": "global",
           "named": true
+        },
+        {
+          "type": "notice",
+          "named": true
         }
       ]
     }
@@ -2132,6 +2136,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "notice",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2181,6 +2195,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "notice",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -2372,6 +2402,10 @@
         },
         {
           "type": "foreign",
+          "named": true
+        },
+        {
+          "type": "notice",
           "named": true
         }
       ]
@@ -3134,6 +3168,10 @@
   },
   {
     "type": "#libc",
+    "named": false
+  },
+  {
+    "type": "#notice",
     "named": false
   },
   {

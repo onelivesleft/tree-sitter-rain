@@ -7,6 +7,13 @@
     "tags": ["rain-test"]
   },
   {
+    "label": "rain: benchmark $ZED_CUSTOM_benchmark_name",
+    "command": "rain",
+    "args": ["-bench:$ZED_FILE", "-release", "$ZED_CUSTOM_benchmark_name"],
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["rain-benchmark"]
+  },
+  {
     "label": "rain: run $ZED_STEM",
     "command": "rain",
     "args": ["-run", "$ZED_FILE"],

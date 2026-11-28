@@ -11,4 +11,4 @@
 
 (constant_declaration
   value: (procedure (directive (directive_name) @_test) body: (block) @test.inside)
-  (#eq? @_test "#test")) @test.around
+  (#any-of? @_test "#test" "#benchmark")) @test.around

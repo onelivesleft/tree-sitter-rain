@@ -108,7 +108,8 @@ module.exports = grammar({
     ))),
 
     // name :: value, and name : type : value; a distinct type's
-    // #base_operators(+, -) after its base.
+    // #base_operators(+, -) after its base; and a #notice after its value (a
+    // library's, a type's, a constant's: a procedure's is after its signature).
     constant_declaration: $ => prec.right(seq(
       field('name', $._names),
       choice('::', seq(':', field('type', $._expression), ':')),
@@ -117,7 +118,11 @@ module.exports = grammar({
       // so module, program and shader are names everywhere else: if x <= module { })
       field('value', choice($._value, $.module_type, $.program_type, $.shader_type, $.interface_type)),
       repeat($.base_operators),
+      optional($.notice),
     )),
+
+    // #notice X: a licence or credit a program that uses the declaration carries.
+    notice: $ => prec.right(seq('#notice', field('value', $._expression))),
 
     // #base_operators(+, -, %): the base type's operators a distinct type
     // keeps (comparisons always), bare operators, not expressions.
@@ -404,7 +409,7 @@ module.exports = grammar({
       optional(field('kind', choice('#for', '#with', '#signature'))),
       field('parameters', $.parameters),
       optional(field('fail_states', $.fail_states)),
-      repeat(choice($.directive, $.foreign, $.c_directive)),
+      repeat(choice($.directive, $.foreign, $.c_directive, $.notice)),
       optional(field('body', $.block)),
     )),
 
@@ -477,6 +482,7 @@ module.exports = grammar({
       alias($._module_keyword, 'module'),
       optional(field('parameters', $.parameters)),
       optional(seq('implements', sep1(field('interface', $._expression), ','))),
+      optional($.notice),
       field('body', $.block),
     )),
 
