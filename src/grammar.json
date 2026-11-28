@@ -483,8 +483,29 @@
             "type": "FIELD",
             "name": "value",
             "content": {
-              "type": "SYMBOL",
-              "name": "_value"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_value"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "module_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "program_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "shader_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "interface_type"
+                }
+              ]
             }
           },
           {
@@ -2762,22 +2783,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "module_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "program_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "shader_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "interface_type"
-        },
-        {
-          "type": "SYMBOL",
           "name": "directive"
         },
         {
@@ -3590,6 +3595,13 @@
                     }
                   },
                   {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "directive"
+                    }
+                  },
+                  {
                     "type": "CHOICE",
                     "members": [
                       {
@@ -3634,13 +3646,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "REPEAT",
-            "content": {
-              "type": "SYMBOL",
-              "name": "directive"
-            }
           }
         ]
       }
@@ -3999,6 +4004,31 @@
           {
             "type": "STRING",
             "value": "union"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "base",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "qualified_name"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           },
           {
             "type": "CHOICE",

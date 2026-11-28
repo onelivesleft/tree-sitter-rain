@@ -504,3 +504,78 @@ Timestamp :: i64 #base_operators()
     (identifier)
     (identifier)
     (base_operators)))
+
+================================================================================
+A parameter's directives after its type, before its default
+================================================================================
+
+as_string :: (t: Array_String($N) #reference -> string) {}
+keep :: (s: string #kept = "") {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (call_expression
+            (identifier)
+            (arguments
+              (unary_expression
+                (identifier))))
+          (directive
+            (directive_name)))
+        (result
+          (identifier)))
+      (block)))
+  (constant_declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier)
+          (directive
+            (directive_name))
+          (string)))
+      (block))))
+
+================================================================================
+A narrowed union, some of another's variants
+================================================================================
+
+Typing_Event :: union Event { key_down; typed }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (identifier)
+    (union_type
+      (identifier)
+      (block
+        (expression_statement
+          (identifier))
+        (expression_statement
+          (identifier))))))
+
+================================================================================
+module is a name in a condition, before a block
+================================================================================
+
+if x <= module { found = true }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    (binary_expression
+      (identifier)
+      (identifier))
+    (block
+      (assignment
+        (identifier)
+        (true)))))

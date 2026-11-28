@@ -113,7 +113,9 @@ module.exports = grammar({
       field('name', $._names),
       choice('::', seq(':', field('type', $._expression), ':')),
       optional($.global),
-      field('value', $._value),
+      // (a module, program, shader or interface only as a declaration's value,
+      // so module, program and shader are names everywhere else: if x <= module { })
+      field('value', choice($._value, $.module_type, $.program_type, $.shader_type, $.interface_type)),
       repeat($.base_operators),
     )),
 
@@ -347,10 +349,6 @@ module.exports = grammar({
       $.struct_type,
       $.union_type,
       $.enum_type,
-      $.module_type,
-      $.program_type,
-      $.shader_type,
-      $.interface_type,
       $.directive,
       $.import,
       $.count,
@@ -417,14 +415,15 @@ module.exports = grammar({
       ')',
     ),
 
+    // name: T, with its directives after its type (#into list, #kept,
+    // #reference) and before its default, as rain reads them.
     parameter: $ => prec.right(seq(
       optional(choice('$', '$$')),
       field('name', $.identifier),
       choice(
-        seq(':', field('type', $._expression), optional(seq('=', field('default', $._expression)))),
+        seq(':', field('type', $._expression), repeat($.directive), optional(seq('=', field('default', $._expression)))),
         seq(':=', field('default', $._expression)),
       ),
-      repeat($.directive),
     )),
 
     variadic: $ => prec.right(seq(
@@ -452,8 +451,11 @@ module.exports = grammar({
 
     qualified_name: $ => seq(field('module', $.identifier), '.', field('name', $.identifier)),
 
+    // union { ... }, union(T: Type) { ... }, and a narrowed union, some of
+    // another's variants: union Event { key_down; typed }
     union_type: $ => prec.right(seq(
       'union',
+      optional(field('base', choice($.identifier, $.qualified_name))),
       optional(field('parameters', $.parameters)),
       repeat($.directive),
       field('body', $.block),
