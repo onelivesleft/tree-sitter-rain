@@ -364,12 +364,13 @@ module.exports = grammar({
     // .NAME, an enum's value; .name(value), a union's.
     enum_value: $ => prec(PREC.postfix + 1, seq('.', field('name', $.identifier))),
 
-    // ⟨...⟩, or T⟨...⟩
+    // ⟨...⟩, or T⟨...⟩; an array's or a view's elements ⌈...⌋, or T⌈...⌋
     literal: $ => prec(PREC.postfix, seq(
       optional(field('type', $._primary)),
-      '⟨',
-      sep(choice($._expression, $.named_argument), ','),
-      '⟩',
+      choice(
+        seq('⟨', sep(choice($._expression, $.named_argument), ','), '⟩'),
+        seq('⌈', sep(choice($._expression, $.named_argument), ','), '⌋'),
+      ),
     )),
 
     // # inside an index: the count of what's indexed.

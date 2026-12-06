@@ -7,4 +7,4 @@
   (case_clause)
 ] @indent
 
-["}" ")" "]" "⟩"] @outdent
+["}" ")" "]" "⟩" "⌋"] @outdent
