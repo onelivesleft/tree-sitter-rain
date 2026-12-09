@@ -94,7 +94,7 @@
 ["if" "else" "then" "case" "is" "not"] @keyword.conditional
 ["while" "for" "loop"] @keyword.repeat
 ["return" "yield" "fail"] @keyword.return
-["break" "continue" "defer"] @keyword
+["break" "continue" "defer" "with"] @keyword
 ["and" "or" "in"] @keyword.operator
 ["struct" "union" "enum" "flags"] @keyword.type
 ["module" "program" "shader" "interface" "implements"] @keyword.modifier

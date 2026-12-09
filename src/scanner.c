@@ -32,6 +32,7 @@ enum TokenType {
   MODULE_KEYWORD,
   SHADER_KEYWORD,
   INTERFACE_KEYWORD,
+  WITH_KEYWORD,
   STRING_CONTENT,
   ERROR_SENTINEL,
 };
@@ -105,6 +106,24 @@ static bool scan_keyword(TSLexer *lexer, const char *word, bool parameters) {
     advance(lexer);
   }
   return !is_name(lexer->lookahead);
+}
+
+// with starts a statement only where a name follows it, or a * and a name
+// (with t := f(), with *t := f(), with scratch.rewind()), as rain's parser
+// has it: else it's a name (with := 3, with * 2).
+static bool scan_with(TSLexer *lexer) {
+  for (const char *c = "with"; *c; c++) {
+    if (lexer->lookahead != *c) { return false; }
+    advance(lexer);
+  }
+  if (is_name(lexer->lookahead)) { return false; }
+  lexer->mark_end(lexer);
+  while (lexer->lookahead == ' ' || lexer->lookahead == '\t') { advance(lexer); }
+  if (lexer->lookahead == '*') {
+    advance(lexer);
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') { advance(lexer); }
+  }
+  return is_name_start(lexer->lookahead);
 }
 
 // After a line's end: does the next line go on with else, #else or #elseif?
@@ -319,6 +338,10 @@ bool tree_sitter_rain_external_scanner_scan(void *payload, TSLexer *lexer, const
   }
   if (lexer->lookahead == 'i' && valid[INTERFACE_KEYWORD] && scan_keyword(lexer, "interface", false)) {
     lexer->result_symbol = INTERFACE_KEYWORD;
+    return true;
+  }
+  if (lexer->lookahead == 'w' && valid[WITH_KEYWORD] && scan_with(lexer)) {
+    lexer->result_symbol = WITH_KEYWORD;
     return true;
   }
 

@@ -40,6 +40,7 @@ module.exports = grammar({
     $._module_keyword,
     $._shader_keyword,
     $._interface_keyword,
+    $._with_keyword,
     $.string_content,
     $._error_sentinel,
   ],
@@ -52,7 +53,6 @@ module.exports = grammar({
 
   conflicts: $ => [
     [$._names, $._primary],
-    [$.procedure],
     [$._primary, $.variadic],
     [$._primary, $.qualified_name],
     [$._names, $.label],
@@ -176,6 +176,7 @@ module.exports = grammar({
       $.assignment,
       $.variable_declaration,
       $.yield_statement,
+      $.with_statement,
     ),
 
     // a condition, or a call's results bound (if x := f()), then what fails
@@ -241,8 +242,22 @@ module.exports = grammar({
 
     yield_statement: $ => prec.right(seq('yield', sep1($._expression, ','), optional(seq('#remove', $.block)))),
 
-    // #with x := f(), or #with scratch.rewind()
-    with_statement: $ => seq('#with', choice($.variable_declaration, $._expression)),
+    // with x := f(), with *x := f(), with scratch.rewind(): a #with
+    // procedure's call, ended as its block ends (or the block it's in, with
+    // none of its own), several made at once (a comma after each), and an
+    // else if for each fail state. with is a name unless a name, or * and a
+    // name, follows it (the scanner's), so with := 3 is a variable.
+    with_statement: $ => prec.right(seq(
+      alias($._with_keyword, 'with'),
+      // (no comma after the last, so a line ending in one goes on)
+      seq(choice($.with_binding, $._expression), repeat(seq(',', choice($.with_binding, $._expression)))),
+      optional(seq(
+        field('body', $.block),
+        optional(seq('else', field('alternative', choice($.if_statement, $.block)))),
+      )),
+    )),
+
+    with_binding: $ => seq(optional('*'), field('name', $.identifier), ':=', field('value', $._expression)),
 
     compile_if: $ => prec.right(seq(
       '#if',
