@@ -1,0 +1,84 @@
+================================================================================
+Literals: a struct's in ⟨⟩, an array's in ⟦⟧
+================================================================================
+
+p: Point = ⟨x: 1, y: 2⟩
+three := [3] i64⟦1, 2, 3⟧
+names: [] string = ⟦"a", "b"⟧
+greetings := [Greeting] string⟦A: "Hello", B: "Hey"⟧
+none: [] i64 = ⟦⟧
+grid: [2] [2] i64 = ⟦
+    ⟦1, 2⟧,
+    ⟦3, 4⟧,
+⟧
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (identifier)
+    (literal
+      (named_argument
+        (identifier)
+        (number))
+      (named_argument
+        (identifier)
+        (number))))
+  (variable_declaration
+    (identifier)
+    (unary_expression
+      (array_type_prefix
+        (number))
+      (literal
+        (identifier)
+        (number)
+        (number)
+        (number))))
+  (variable_declaration
+    (identifier)
+    (unary_expression
+      (array_type_prefix)
+      (identifier))
+    (literal
+      (string
+        (string_content))
+      (string
+        (string_content))))
+  (variable_declaration
+    (identifier)
+    (unary_expression
+      (array_type_prefix
+        (identifier))
+      (literal
+        (identifier)
+        (named_argument
+          (identifier)
+          (string
+            (string_content)))
+        (named_argument
+          (identifier)
+          (string
+            (string_content))))))
+  (variable_declaration
+    (identifier)
+    (unary_expression
+      (array_type_prefix)
+      (identifier))
+    (literal))
+  (variable_declaration
+    (identifier)
+    (unary_expression
+      (array_type_prefix
+        (number))
+      (unary_expression
+        (array_type_prefix
+          (number))
+        (identifier)))
+    (literal
+      (literal
+        (number)
+        (number))
+      (literal
+        (number)
+        (number)))))

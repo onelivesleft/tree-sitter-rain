@@ -1052,6 +1052,10 @@
           "named": true
         },
         {
+          "type": "with_statement",
+          "named": true
+        },
+        {
           "type": "yield_statement",
           "named": true
         }
@@ -1430,6 +1434,10 @@
             "named": true
           },
           {
+            "type": "with_statement",
+            "named": true
+          },
+          {
             "type": "yield_statement",
             "named": true
           }
@@ -1571,6 +1579,10 @@
             "named": true
           },
           {
+            "type": "with_statement",
+            "named": true
+          },
+          {
             "type": "yield_statement",
             "named": true
           }
@@ -1632,6 +1644,10 @@
           },
           {
             "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "with_statement",
             "named": true
           },
           {
@@ -3020,6 +3036,10 @@
             "named": true
           },
           {
+            "type": "with_statement",
+            "named": true
+          },
+          {
             "type": "yield_statement",
             "named": true
           }
@@ -3053,6 +3073,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "with_binding",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3093,7 +3139,7 @@
           "named": true
         },
         {
-          "type": "variable_declaration",
+          "type": "with_binding",
           "named": true
         }
       ]
@@ -3618,6 +3664,14 @@
   },
   {
     "type": "»",
+    "named": false
+  },
+  {
+    "type": "⌈",
+    "named": false
+  },
+  {
+    "type": "⌋",
     "named": false
   },
   {

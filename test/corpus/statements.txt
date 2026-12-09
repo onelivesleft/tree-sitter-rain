@@ -35,6 +35,73 @@ w := 3; v := 4
     (number)))
 
 ================================================================================
+with: a #with procedure's call, its result changeable with *, and with as a name
+================================================================================
+
+with scratch.rewind()
+with *c := counting(3) {
+    c.n += 1
+}
+else if failed {
+    d()
+}
+with *a := f(),
+    b := g() {
+}
+with := 2
+x := with * 3
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (with_statement
+    (call_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (arguments)))
+  (with_statement
+    (with_binding
+      (identifier)
+      (call_expression
+        (identifier)
+        (arguments
+          (number))))
+    (block
+      (assignment
+        (member_expression
+          (identifier)
+          (identifier))
+        (number)))
+    (if_statement
+      (identifier)
+      (block
+        (expression_statement
+          (call_expression
+            (identifier)
+            (arguments))))))
+  (with_statement
+    (with_binding
+      (identifier)
+      (call_expression
+        (identifier)
+        (arguments)))
+    (with_binding
+      (identifier)
+      (call_expression
+        (identifier)
+        (arguments)))
+    (block))
+  (variable_declaration
+    (identifier)
+    (number))
+  (variable_declaration
+    (identifier)
+    (binary_expression
+      (identifier)
+      (number))))
+
+================================================================================
 else on the next line goes on the if
 ================================================================================
 
@@ -194,7 +261,7 @@ Procedures, structs and enums
 add :: (a: i64, b: i64 -> i64) #pure { return a + b }
 read :: (path: string -> bytes: [] u8) [absent, os_error: u32]
 each :: #for (list: *List -> item: ^T) { yield ^node.value #remove { drop(node) } }
-Point :: struct (T: Type) #c { x: T; y: T = 0 #align(8) ⟦json: "y"⟧ }
+Point :: struct (T: Type) #c { x: T; y: T = 0 #align(8) ⌈json: "y"⌋ }
 Level :: enum u8 { LOW; HIGH }
 operator+ :: (a: Money, b: Money -> Money) { return ⟨a.cents + b.cents⟩ }
 

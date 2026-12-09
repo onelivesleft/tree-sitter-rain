@@ -40,6 +40,7 @@ module.exports = grammar({
     $._module_keyword,
     $._shader_keyword,
     $._interface_keyword,
+    $._with_keyword,
     $.string_content,
     $._error_sentinel,
   ],
@@ -52,8 +53,6 @@ module.exports = grammar({
 
   conflicts: $ => [
     [$._names, $._primary],
-    [$._with_name, $.with_statement],
-    [$.procedure],
     [$._primary, $.variadic],
     [$._primary, $.qualified_name],
     [$._names, $.label],
@@ -96,10 +95,7 @@ module.exports = grammar({
     arena_block: $ => seq($.arena, $.block),
     arena: $ => seq('`', field('name', $.identifier)),
 
-    _names: $ => sep1(seq(optional('*'), choice($.identifier, $._with_name, $.operator_name, $.qualified_name)), ','),
-
-    // with is a name too where no name follows it (a variable, with := 3)
-    _with_name: $ => alias('with', $.identifier),
+    _names: $ => sep1(seq(optional('*'), choice($.identifier, $.operator_name, $.qualified_name)), ','),
 
     // operator+, operator==, operator«», operator[], operator?: an operator's procedure.
     operator_name: _ => token(seq('operator', choice(
@@ -156,7 +152,7 @@ module.exports = grammar({
       field('right', $._value),
     )),
 
-    // (a union's variant with no value is one too, with its notes: generate ⟦default⟧)
+    // (a union's variant with no value is one too, with its notes: generate ⌈default⌋)
     expression_statement: $ => prec.right(seq($._expression, repeat($.directive), optional($.notes))),
 
     // What a declaration, an assignment or a return can be given: an
@@ -198,6 +194,7 @@ module.exports = grammar({
       $.assignment,
       $.variable_declaration,
       $.yield_statement,
+      $.with_statement,
     ),
 
     // a condition, or a call's results bound (if x := f()), then what fails
@@ -263,17 +260,22 @@ module.exports = grammar({
 
     yield_statement: $ => prec.right(seq('yield', sep1($._expression, ','), optional(seq('#remove', $.block)))),
 
-    // with x := f(), or with scratch.rewind(): to its block's end, at the
-    // block's start; or with f() { ... }, to the end of a block of its own
+    // with x := f(), with *x := f(), with scratch.rewind(): a #with
+    // procedure's call, ended as its block ends (or the block it's in, with
+    // none of its own), several made at once (a comma after each), and an
+    // else if for each fail state. with is a name unless a name, or * and a
+    // name, follows it (the scanner's), so with := 3 is a variable.
     with_statement: $ => prec.right(seq(
-      'with',
-      sep1(choice($.variable_declaration, $._expression), seq(',', optional($._newline))),   // (several: with a := f(),⏎ b := g(a) { ... })
+      alias($._with_keyword, 'with'),
+      // (no comma after the last, so a line ending in one goes on)
+      seq(choice($.with_binding, $._expression), repeat(seq(',', choice($.with_binding, $._expression)))),
       optional(seq(
         field('body', $.block),
-        // what's done when one fails: else if name { ... } (TODO 102)
         optional(seq('else', field('alternative', choice($.if_statement, $.block)))),
       )),
     )),
+
+    with_binding: $ => seq(optional('*'), field('name', $.identifier), ':=', field('value', $._expression)),
 
     compile_if: $ => prec.right(seq(
       '#if',
@@ -335,7 +337,6 @@ module.exports = grammar({
 
     _primary: $ => choice(
       $.identifier,
-      $._with_name,
       $.number,
       $.string,
       $.raw_string,
@@ -369,7 +370,7 @@ module.exports = grammar({
     // an array's elements as arguments: f(items..)
     spread: $ => seq($._expression, '..'),
 
-    named_argument: $ => seq(field('name', choice($.identifier, $._with_name)), ':', field('value', choice($._expression, $.spread))),
+    named_argument: $ => seq(field('name', $.identifier), ':', field('value', choice($._expression, $.spread))),
 
     index_expression: $ => prec(PREC.postfix, seq(
       field('object', $._primary),
@@ -392,12 +393,13 @@ module.exports = grammar({
     // .NAME, an enum's value; .name(value), a union's.
     enum_value: $ => prec(PREC.postfix + 1, seq('.', field('name', $.identifier))),
 
-    // ⟨...⟩, or T⟨...⟩
+    // ⟨...⟩, or T⟨...⟩; an array's or a view's elements ⟦...⟧, or T⟦...⟧
     literal: $ => prec(PREC.postfix, seq(
       optional(field('type', $._primary)),
-      '⟨',
-      sep(choice($._expression, $.named_argument), ','),
-      '⟩',
+      choice(
+        seq('⟨', sep(choice($._expression, $.named_argument), ','), '⟩'),
+        seq('⟦', sep(choice($._expression, $.named_argument), ','), '⟧'),
+      ),
     )),
 
     // # inside an index: the count of what's indexed.
@@ -525,8 +527,8 @@ module.exports = grammar({
 
     directive_name: _ => /#[A-Za-z_][A-Za-z0-9_]*/,
 
-    // ⟦json: "full_name", skip⟧: notes for code to read.
-    notes: $ => seq('⟦', sep(choice($.identifier, $.named_argument), ','), '⟧'),
+    // ⌈json: "full_name", skip⌋: notes for code to read.
+    notes: $ => seq('⌈', sep(choice($.identifier, $.named_argument), ','), '⌋'),
 
     //- strings
 
