@@ -134,7 +134,7 @@ module.exports = grammar({
       field('right', $._value),
     )),
 
-    // (a union's variant with no value is one too, with its notes: generate ⟦default⟧)
+    // (a union's variant with no value is one too, with its notes: generate ⌈default⌋)
     expression_statement: $ => prec.right(seq($._expression, repeat($.directive), optional($.notes))),
 
     // What a declaration, an assignment or a return can be given: an
@@ -364,12 +364,12 @@ module.exports = grammar({
     // .NAME, an enum's value; .name(value), a union's.
     enum_value: $ => prec(PREC.postfix + 1, seq('.', field('name', $.identifier))),
 
-    // ⟨...⟩, or T⟨...⟩; an array's or a view's elements ⌈...⌋, or T⌈...⌋
+    // ⟨...⟩, or T⟨...⟩; an array's or a view's elements ⟦...⟧, or T⟦...⟧
     literal: $ => prec(PREC.postfix, seq(
       optional(field('type', $._primary)),
       choice(
         seq('⟨', sep(choice($._expression, $.named_argument), ','), '⟩'),
-        seq('⌈', sep(choice($._expression, $.named_argument), ','), '⌋'),
+        seq('⟦', sep(choice($._expression, $.named_argument), ','), '⟧'),
       ),
     )),
 
@@ -488,8 +488,8 @@ module.exports = grammar({
 
     directive_name: _ => /#[A-Za-z_][A-Za-z0-9_]*/,
 
-    // ⟦json: "full_name", skip⟧: notes for code to read.
-    notes: $ => seq('⟦', sep(choice($.identifier, $.named_argument), ','), '⟧'),
+    // ⌈json: "full_name", skip⌋: notes for code to read.
+    notes: $ => seq('⌈', sep(choice($.identifier, $.named_argument), ','), '⌋'),
 
     //- strings
 

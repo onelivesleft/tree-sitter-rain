@@ -1,16 +1,16 @@
 ================================================================================
-Literals: a struct's in ⟨⟩, an array's in ⌈⌋
+Literals: a struct's in ⟨⟩, an array's in ⟦⟧
 ================================================================================
 
 p: Point = ⟨x: 1, y: 2⟩
-three := [3] i64⌈1, 2, 3⌋
-names: [] string = ⌈"a", "b"⌋
-greetings := [Greeting] string⌈A: "Hello", B: "Hey"⌋
-none: [] i64 = ⌈⌋
-grid: [2] [2] i64 = ⌈
-    ⌈1, 2⌋,
-    ⌈3, 4⌋,
-⌋
+three := [3] i64⟦1, 2, 3⟧
+names: [] string = ⟦"a", "b"⟧
+greetings := [Greeting] string⟦A: "Hello", B: "Hey"⟧
+none: [] i64 = ⟦⟧
+grid: [2] [2] i64 = ⟦
+    ⟦1, 2⟧,
+    ⟦3, 4⟧,
+⟧
 
 --------------------------------------------------------------------------------
 

@@ -194,7 +194,7 @@ Procedures, structs and enums
 add :: (a: i64, b: i64 -> i64) #pure { return a + b }
 read :: (path: string -> bytes: [] u8) [absent, os_error: u32]
 each :: #for (list: *List -> item: ^T) { yield ^node.value #remove { drop(node) } }
-Point :: struct (T: Type) #c { x: T; y: T = 0 #align(8) ⟦json: "y"⟧ }
+Point :: struct (T: Type) #c { x: T; y: T = 0 #align(8) ⌈json: "y"⌋ }
 Level :: enum u8 { LOW; HIGH }
 operator+ :: (a: Money, b: Money -> Money) { return ⟨a.cents + b.cents⟩ }
 

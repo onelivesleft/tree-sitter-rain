@@ -9,7 +9,7 @@
 
 (case_clause) @indent.begin
 
-["}" ")" "]" "⟩" "⌋" "⟧"] @indent.end @indent.branch
+["}" ")" "]" "⟩" "⟧" "⌋"] @indent.end @indent.branch
 
 "case" @indent.branch
 
