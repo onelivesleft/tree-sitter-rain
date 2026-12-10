@@ -263,8 +263,9 @@ module.exports = grammar({
     // with x := f(), with *x := f(), with scratch.rewind(): a #with
     // procedure's call, ended as its block ends (or the block it's in, with
     // none of its own), several made at once (a comma after each), and an
-    // else if for each fail state. with is a name unless a name, or * and a
-    // name, follows it (the scanner's), so with := 3 is a variable.
+    // else if for each fail state; with x := `scratch f() makes the call in
+    // an arena. with is a name unless a name, or * and a name, or a
+    // backtick follows it (the scanner's), so with := 3 is a variable.
     with_statement: $ => prec.right(seq(
       alias($._with_keyword, 'with'),
       // (no comma after the last, so a line ending in one goes on)

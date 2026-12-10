@@ -102,6 +102,37 @@ x := with * 3
       (number))))
 
 ================================================================================
+with: a backtick before its call
+================================================================================
+
+with `scratch zone(3)
+with t := `job opened(p) {
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (with_statement
+    (arena_expression
+      (arena
+        (identifier))
+      (call_expression
+        (identifier)
+        (arguments
+          (number)))))
+  (with_statement
+    (with_binding
+      (identifier)
+      (arena_expression
+        (arena
+          (identifier))
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier)))))
+    (block)))
+
+================================================================================
 else on the next line goes on the if
 ================================================================================
 

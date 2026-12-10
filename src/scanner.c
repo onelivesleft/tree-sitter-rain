@@ -108,9 +108,10 @@ static bool scan_keyword(TSLexer *lexer, const char *word, bool parameters) {
   return !is_name(lexer->lookahead);
 }
 
-// with starts a statement only where a name follows it, or a * and a name
-// (with t := f(), with *t := f(), with scratch.rewind()), as rain's parser
-// has it: else it's a name (with := 3, with * 2).
+// with starts a statement only where a name follows it, or a * and a name,
+// or a backtick (with t := f(), with *t := f(), with scratch.rewind(), with
+// `scratch f()), as rain's parser has it: else it's a name (with := 3,
+// with * 2).
 static bool scan_with(TSLexer *lexer) {
   for (const char *c = "with"; *c; c++) {
     if (lexer->lookahead != *c) { return false; }
@@ -119,6 +120,7 @@ static bool scan_with(TSLexer *lexer) {
   if (is_name(lexer->lookahead)) { return false; }
   lexer->mark_end(lexer);
   while (lexer->lookahead == ' ' || lexer->lookahead == '\t') { advance(lexer); }
+  if (lexer->lookahead == '`') { return true; }
   if (lexer->lookahead == '*') {
     advance(lexer);
     while (lexer->lookahead == ' ' || lexer->lookahead == '\t') { advance(lexer); }
