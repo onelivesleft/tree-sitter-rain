@@ -23,6 +23,8 @@ const PREC = {
 
 const sep = (rule, by) => optional(seq(rule, repeat(seq(by, rule)), optional(by)));
 const sep1 = (rule, by) => seq(rule, repeat(seq(by, rule)), optional(by));
+// (one or more with no comma after the last, so a line ending in one goes on)
+const list = (rule) => seq(rule, repeat(seq(',', rule)));
 
 module.exports = grammar({
   name: 'rain',
@@ -56,6 +58,8 @@ module.exports = grammar({
     [$._primary, $.variadic],
     [$._primary, $.qualified_name],
     [$._names, $.label],
+    [$._primary, $.inline_parameters],
+    [$._then, $.several_assigned],
   ],
 
   rules: {
@@ -70,7 +74,9 @@ module.exports = grammar({
     _statement: $ => choice(
       $.constant_declaration,
       $.variable_declaration,
+      alias($.several_declared, $.variable_declaration),
       $.assignment,
+      alias($.several_assigned, $.assignment),
       $.expression_statement,
       $.if_statement,
       $.while_statement,
@@ -83,6 +89,7 @@ module.exports = grammar({
       $.defer_statement,
       $.yield_statement,
       $.with_statement,
+      $.unreachable_statement,
       $.compile_if,
       $.block,
       $.arena_block,
@@ -95,7 +102,7 @@ module.exports = grammar({
     arena_block: $ => seq($.arena, $.block),
     arena: $ => seq('`', field('name', $.identifier)),
 
-    _names: $ => sep1(seq(optional('*'), choice($.identifier, $.operator_name, $.qualified_name)), ','),
+    _names: $ => sep1(seq(optional('*'), choice($.identifier, alias('unreachable', $.identifier), $.operator_name, $.qualified_name)), ','),
 
     // operator+, operator==, operator«», operator[], operator?: an operator's procedure.
     operator_name: _ => token(seq('operator', choice(
@@ -146,6 +153,15 @@ module.exports = grammar({
       optional($.notes),
     )),
 
+    // Several at once: x, *y := 1, 2; a, b = b, a; and p, q = pair(n).
+    several_declared: $ => prec.right(seq(
+      field('name', $._names), ':=', field('value', $._value), repeat1(seq(',', field('value', $._value))),
+    )),
+
+    several_assigned: $ => prec.right(seq(
+      field('left', $._expression), repeat1(seq(',', field('left', $._expression))), field('operator', '='), list(field('right', $._value)),
+    )),
+
     assignment: $ => prec.right(seq(
       field('left', $._expression),
       field('operator', choice('=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '~=', '<<=', '>>=', '<<<=', '>>>=', '·=', '%%=', '++=', '--=')),
@@ -155,9 +171,10 @@ module.exports = grammar({
     // (a union's variant with no value is one too, with its notes: generate ⌈default⌋)
     expression_statement: $ => prec.right(seq($._expression, repeat($.directive), optional($.notes))),
 
-    // What a declaration, an assignment or a return can be given: an
-    // expression, or an if, an #if or a block whose way through gives the value.
-    _value: $ => choice($._expression, $.if_statement, $.compile_if, $.block),
+    // What a declaration, an assignment, a return or anything in brackets can
+    // be given: an expression, or an if, an #if or a block whose way through
+    // gives the value, or a test of a union's variant (shape is circle).
+    _value: $ => choice($._expression, $.if_statement, $.compile_if, $.block, $.fail_test),
 
     // if c { }, if c then s, if c (a line's end) s; or a switch, if x is {
     // case ...: }, whose cases are its body; then else.
@@ -192,9 +209,11 @@ module.exports = grammar({
       $.continue_statement,
       $.fail_statement,
       $.assignment,
+      alias($.several_assigned, $.assignment),
       $.variable_declaration,
       $.yield_statement,
       $.with_statement,
+      $.unreachable_statement,
     ),
 
     // a condition, or a call's results bound (if x := f()), then what fails
@@ -253,8 +272,16 @@ module.exports = grammar({
 
     // fail: name, or fail: name = detail.
     fail_statement: $ => prec.right(seq(
-      'fail', ':', field('state', $.identifier), optional(seq('=', field('detail', $._expression))),
+      'fail', ':', field('state', $.identifier), optional(seq('=', field('detail', $._value))),
     )),
+
+    // unreachable, unreachable "why", and unreachable absent, os_error (the
+    // fail states a body never fails with)
+    // (a name anywhere else: unreachable: Fault_Handler)
+    unreachable_statement: $ => prec.right(1, seq('unreachable', optional(choice(
+      field('why', choice($.string, $.raw_string)),
+      list(field('state', $.identifier)),
+    )))),
 
     defer_statement: $ => seq('defer', choice($.block, $._then)),
 
@@ -338,6 +365,7 @@ module.exports = grammar({
 
     _primary: $ => choice(
       $.identifier,
+      alias('unreachable', $.identifier),
       $.number,
       $.string,
       $.raw_string,
@@ -366,21 +394,26 @@ module.exports = grammar({
     call_expression: $ => prec(PREC.postfix, seq(field('function', $._primary), field('arguments', $.arguments))),
 
     // (and a procedure type's results, Thread(-> i64))
-    arguments: $ => seq('(', sep(choice($._expression, $.named_argument, $.spread), ','), optional(seq('->', sep($.result, ','))), ')'),
+    arguments: $ => seq('(', sep(choice($._value, $.named_argument, $.spread, $.inline_procedure), ','), optional(seq('->', sep($.result, ','))), ')'),
+
+    // (a, b) { a.age < b.age }: a procedure written where it's given, its
+    // parameters' types the procedure type's it's given for
+    inline_procedure: $ => seq(field('parameters', $.inline_parameters), field('body', $.block)),
+    inline_parameters: $ => seq('(', list($.identifier), ')'), // (with none, () { }, it's a procedure)
 
     // an array's elements as arguments: f(items..)
     spread: $ => seq($._expression, '..'),
 
-    named_argument: $ => seq(field('name', $.identifier), ':', field('value', choice($._expression, $.spread))),
+    named_argument: $ => seq(field('name', $.identifier), ':', field('value', choice($._value, $.spread, $.inline_procedure))),
 
     index_expression: $ => prec(PREC.postfix, seq(
       field('object', $._primary),
       '[',
-      choice(field('index', $._expression), $.slice),
+      choice(field('index', $._value), $.slice),
       ']',
     )),
 
-    slice: $ => seq(optional(field('from', $._expression)), ':', optional(field('to', $._expression))),
+    slice: $ => seq(optional(field('from', $._value)), ':', optional(field('to', $._value))),
 
     member_expression: $ => prec(PREC.postfix, seq(
       field('object', $._primary),
@@ -398,8 +431,8 @@ module.exports = grammar({
     literal: $ => prec(PREC.postfix, seq(
       optional(field('type', $._primary)),
       choice(
-        seq('⟨', sep(choice($._expression, $.named_argument), ','), '⟩'),
-        seq('⟦', sep(choice($._expression, $.named_argument), ','), '⟧'),
+        seq('⟨', sep(choice($._value, $.named_argument), ','), '⟩'),
+        seq('⟦', sep(choice($._value, $.named_argument), ','), '⟧'),
       ),
     )),
 
@@ -507,7 +540,7 @@ module.exports = grammar({
       field('name', $.directive_name),
       optional(choice(
         field('arguments', alias($._directive_arguments, $.arguments)),
-        field('value', choice($.string, $.raw_string, $.identifier)),
+        field('value', choice($.string, $.raw_string, $.here_string, $.identifier)),
       )),
     )),
 
@@ -547,7 +580,7 @@ module.exports = grammar({
     )),
 
     // «value» or «value, ⟨options⟩»
-    interpolation: $ => seq('«', field('value', $._expression), optional(seq(',', field('options', $._expression))), '»'),
+    interpolation: $ => seq('«', field('value', $._value), optional(seq(',', field('options', $._expression))), '»'),
 
     raw_string: $ => seq($._raw_string_start, repeat(choice($.raw_string_content, $.interpolation)), $._raw_string_end),
 

@@ -28,6 +28,7 @@
   value: [(number) (string) (literal) (raw_string) (here_string) (directive)])
 
 (parameter name: (identifier) @variable.parameter)
+(inline_parameters (identifier) @variable.parameter)
 (variadic name: (identifier) @variable.parameter)
 (result name: (identifier) @variable.parameter)
 (fail_state name: (identifier) @constant)
@@ -69,7 +70,7 @@
 
 [
   "if" "else" "then" "case" "is" "not" "while" "for" "loop" "return" "yield"
-  "fail" "break" "continue" "defer" "with" "and" "or" "in" "struct" "union" "enum"
+  "fail" "break" "continue" "defer" "with" "unreachable" "and" "or" "in" "struct" "union" "enum"
   "flags" "module" "program" "shader" "interface" "implements"
 ] @keyword
 

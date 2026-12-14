@@ -178,6 +178,10 @@
         "named": true
       },
       {
+        "type": "unreachable_statement",
+        "named": true
+      },
+      {
         "type": "variable_declaration",
         "named": true
       },
@@ -262,6 +266,26 @@
           "named": true
         },
         {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "compile_if",
+          "named": true
+        },
+        {
+          "type": "fail_test",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "inline_procedure",
+          "named": true
+        },
+        {
           "type": "named_argument",
           "named": true
         },
@@ -296,7 +320,7 @@
     "named": true,
     "fields": {
       "left": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -380,7 +404,7 @@
         ]
       },
       "right": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -393,6 +417,10 @@
           },
           {
             "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
             "named": true
           },
           {
@@ -954,6 +982,10 @@
             "named": true
           },
           {
+            "type": "fail_test",
+            "named": true
+          },
+          {
             "type": "if_statement",
             "named": true
           },
@@ -1045,6 +1077,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "unreachable_statement",
           "named": true
         },
         {
@@ -1190,6 +1226,10 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "here_string",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -1337,6 +1377,22 @@
           {
             "type": "_expression",
             "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
           }
         ]
       },
@@ -1427,6 +1483,10 @@
           },
           {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "unreachable_statement",
             "named": true
           },
           {
@@ -1575,6 +1635,10 @@
             "named": true
           },
           {
+            "type": "unreachable_statement",
+            "named": true
+          },
+          {
             "type": "variable_declaration",
             "named": true
           },
@@ -1643,6 +1707,10 @@
             "named": true
           },
           {
+            "type": "unreachable_statement",
+            "named": true
+          },
+          {
             "type": "variable_declaration",
             "named": true
           },
@@ -1684,6 +1752,22 @@
         "types": [
           {
             "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
+            "named": true
+          },
+          {
+            "type": "if_statement",
             "named": true
           }
         ]
@@ -1811,6 +1895,47 @@
     }
   },
   {
+    "type": "inline_parameters",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "inline_procedure",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "inline_parameters",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "interface_type",
     "named": true,
     "fields": {
@@ -1846,6 +1971,22 @@
         "types": [
           {
             "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
+            "named": true
+          },
+          {
+            "type": "if_statement",
             "named": true
           }
         ]
@@ -1973,6 +2114,22 @@
       "types": [
         {
           "type": "_expression",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "compile_if",
+          "named": true
+        },
+        {
+          "type": "fail_test",
+          "named": true
+        },
+        {
+          "type": "if_statement",
           "named": true
         },
         {
@@ -2187,6 +2344,26 @@
             "named": true
           },
           {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "inline_procedure",
+            "named": true
+          },
+          {
             "type": "spread",
             "named": true
           }
@@ -2316,6 +2493,10 @@
         },
         {
           "type": "compile_if",
+          "named": true
+        },
+        {
+          "type": "fail_test",
           "named": true
         },
         {
@@ -2535,6 +2716,10 @@
           "named": true
         },
         {
+          "type": "fail_test",
+          "named": true
+        },
+        {
           "type": "if_statement",
           "named": true
         }
@@ -2578,6 +2763,22 @@
           {
             "type": "_expression",
             "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
           }
         ]
       },
@@ -2587,6 +2788,22 @@
         "types": [
           {
             "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
+            "named": true
+          },
+          {
+            "type": "if_statement",
             "named": true
           }
         ]
@@ -2882,6 +3099,36 @@
     }
   },
   {
+    "type": "unreachable_statement",
+    "named": true,
+    "fields": {
+      "state": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "why": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "variable_declaration",
     "named": true,
     "fields": {
@@ -2922,7 +3169,7 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2935,6 +3182,10 @@
           },
           {
             "type": "compile_if",
+            "named": true
+          },
+          {
+            "type": "fail_test",
             "named": true
           },
           {
@@ -3029,6 +3280,10 @@
           },
           {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "unreachable_statement",
             "named": true
           },
           {
@@ -3608,6 +3863,10 @@
   },
   {
     "type": "union",
+    "named": false
+  },
+  {
+    "type": "unreachable",
     "named": false
   },
   {

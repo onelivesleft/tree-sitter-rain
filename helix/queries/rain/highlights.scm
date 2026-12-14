@@ -31,7 +31,7 @@
 ["if" "else" "then" "case" "is" "not"] @keyword.control.conditional
 ["while" "for" "loop"] @keyword.control.repeat
 ["return" "yield" "fail"] @keyword.control.return
-["break" "continue" "defer" "with"] @keyword.control
+["break" "continue" "defer" "with" "unreachable"] @keyword.control
 ["and" "or" "in"] @keyword.operator
 ["struct" "union" "enum" "flags"] @keyword.storage.type
 ["module" "program" "shader" "interface" "implements"] @keyword.storage.modifier
@@ -59,6 +59,7 @@
   value: [(number) (string) (literal) (raw_string) (here_string) (directive)])
 
 (parameter name: (identifier) @variable.parameter)
+(inline_parameters (identifier) @variable.parameter)
 (variadic name: (identifier) @variable.parameter)
 (result name: (identifier) @variable.parameter)
 (fail_state name: (identifier) @constant)

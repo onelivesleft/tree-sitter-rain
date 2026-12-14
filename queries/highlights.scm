@@ -39,6 +39,7 @@
   value: [(number) (string) (literal) (raw_string) (here_string) (directive)])
 
 (parameter name: (identifier) @variable.parameter)
+(inline_parameters (identifier) @variable.parameter)
 (variadic name: (identifier) @variable.parameter)
 (result name: (identifier) @variable.parameter)
 (fail_state name: (identifier) @constant)
@@ -95,7 +96,7 @@
 ["if" "else" "then" "case" "is" "not"] @keyword.conditional
 ["while" "for" "loop"] @keyword.repeat
 ["return" "yield" "fail"] @keyword.return
-["break" "continue" "defer" "with"] @keyword
+["break" "continue" "defer" "with" "unreachable"] @keyword
 ["and" "or" "in"] @keyword.operator
 ["struct" "union" "enum" "flags"] @keyword.type
 ["module" "program" "shader" "interface" "implements"] @keyword.modifier

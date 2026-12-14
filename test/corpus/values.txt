@@ -1,0 +1,127 @@
+==================
+Several values at once: declared, swapped, a call's results given to places
+==================
+x, *y := 1, 2
+a, b = b, a
+if c then p, q = pair(n)
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (identifier)
+    (number)
+    (number))
+  (assignment
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier))
+  (if_statement
+    (identifier)
+    (assignment
+      (identifier)
+      (identifier)
+      (call_expression
+        (identifier)
+        (arguments
+          (identifier))))))
+
+==================
+An if, a block or a test of a variant as a value in brackets
+==================
+echo(if n > 1 then "many" else "one", x)
+b := points[if k == n then 0 else k]
+round := shape is circle
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (if_statement
+          (binary_expression
+            (identifier)
+            (number))
+          (string
+            (string_content))
+          (string
+            (string_content)))
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (index_expression
+      (identifier)
+      (if_statement
+        (binary_expression
+          (identifier)
+          (identifier))
+        (number)
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (fail_test
+      (identifier)
+      (identifier))))
+
+==================
+A procedure written where it's given, its parameters' names alone
+==================
+people.sort_by((a, b) { a.age < b.age })
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (arguments
+        (inline_procedure
+          (inline_parameters
+            (identifier)
+            (identifier))
+          (block
+            (expression_statement
+              (binary_expression
+                (member_expression
+                  (identifier)
+                  (identifier))
+                (member_expression
+                  (identifier)
+                  (identifier))))))))))
+
+==================
+unreachable, why, and the fail states never failed with; and a name
+==================
+f :: () [absent, os_error: i64] {
+    return
+    unreachable absent, os_error
+}
+unreachable "each returned above"
+unreachable := 3
+---
+
+(source_file
+  (constant_declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (fail_states
+        (fail_state
+          (identifier))
+        (fail_state
+          (identifier)
+          (identifier)))
+      (block
+        (return_statement)
+        (unreachable_statement
+          (identifier)
+          (identifier)))))
+  (unreachable_statement
+    (string
+      (string_content)))
+  (variable_declaration
+    (identifier)
+    (number)))
