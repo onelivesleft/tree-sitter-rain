@@ -38,7 +38,7 @@
 
 [
   "#if" "#elseif" "#else" "#unroll" "#with" "#inline" "#for" "#signature" "#import"
-  "#remove" "#libc" "#foreign" "#c" "#base_operators" "#notice"
+  "#remove" "#libc" "#foreign" "#c" "#base_operators" "#notice" "#stable"
 ] @keyword.directive
 (directive_name) @keyword.directive
 (global) @keyword.directive

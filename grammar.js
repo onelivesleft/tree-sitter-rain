@@ -100,7 +100,8 @@ module.exports = grammar({
 
     // `scratch { ... }: what the block makes, in that arena.
     arena_block: $ => seq($.arena, $.block),
-    arena: $ => seq('`', field('name', $.identifier)),
+    // `scratch f(), and an arena that's a field, `writer.memory f()
+    arena: $ => seq('`', field('name', $.identifier), repeat(seq(token.immediate('.'), alias(token.immediate(/[A-Za-z_][A-Za-z0-9_]*/), $.identifier)))),
 
     _names: $ => sep1(seq(optional('*'), choice($.identifier, alias('unreachable', $.identifier), $.operator_name, $.qualified_name)), ','),
 
@@ -465,6 +466,8 @@ module.exports = grammar({
         seq(':', field('type', $._expression), repeat($.directive), optional(seq('=', field('default', $._expression)))),
         seq(':=', field('default', $._expression)),
       ),
+      // a shader's resource's notes, textures: Shader.Texture_2D_Table(f32) ⌈set: 1⌋
+      optional($.notes),
     )),
 
     variadic: $ => prec.right(seq(
@@ -500,7 +503,12 @@ module.exports = grammar({
       optional(field('parameters', $.parameters)),
       repeat($.directive),
       field('body', $.block),
+      optional($.stable),
     )),
+
+    // #stable after an enum's or a union's }: its values kept in order by a
+    // hash rain writes, #stable(0x9008_C480_8B48_8945) (or #stable alone).
+    stable: $ => prec.right(seq('#stable', optional(seq(token.immediate('('), field('hash', $._expression), ')')))),
 
     enum_type: $ => prec.right(seq(
       'enum',
@@ -509,6 +517,7 @@ module.exports = grammar({
       optional(field('backing', choice($.identifier, $.enum_words))),
       repeat($.directive),
       field('body', $.block),
+      optional($.stable),
     )),
 
     enum_words: $ => seq($.array_type_prefix, $.identifier),
