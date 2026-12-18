@@ -10,7 +10,7 @@ repository = "https://github.com/onelivesleft/tree-sitter-rain"
 # extension, the folder it's in; once pushed, its GitHub URL does as well.
 [grammars.rain]
 repository = "file:///C:/repos/tree-sitter-rain"
-rev = "6db5611760c821adce412d0a712bd8a0635635c8"
+rev = "60317f508c6ce6c72ae40f94d2e6cb67169ec837"
 
 # The compiler's language server, rain -lsp, started by src/lib.rs.
 [language_servers.rain]
