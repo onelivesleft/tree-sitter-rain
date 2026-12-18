@@ -488,8 +488,11 @@ module.exports = grammar({
     struct_type: $ => prec.right(seq(
       'struct',
       optional(field('parameters', $.parameters)),
-      optional(field('bases', sep1(choice($.identifier, $.qualified_name), ','))),
       repeat(choice($.directive, $.c_directive)),
+      optional(seq(
+        field('bases', sep1(choice($.identifier, $.qualified_name), ',')),
+        repeat(choice($.directive, $.c_directive)),
+      )),
       field('body', $.block),
     )),
 
@@ -568,7 +571,8 @@ module.exports = grammar({
 
     _directive_arguments: $ => seq(token.immediate('('), sep(choice($._expression, $.named_argument), ','), ')'),
 
-    directive_name: _ => /#[A-Za-z_][A-Za-z0-9_]*/,
+    // #sealed, and an id, #13: a struct's field's, or its header's highest.
+    directive_name: _ => /#([A-Za-z_][A-Za-z0-9_]*|[1-9][0-9]*)/,
 
     // ⌈json: "full_name", skip⌋: notes for code to read.
     notes: $ => seq('⌈', sep(choice($.identifier, $.named_argument), ','), '⌋'),

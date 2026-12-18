@@ -661,13 +661,14 @@ Typing_Event :: union Event { key_down; typed }
           (identifier))))))
 
 ================================================================================
-#stable after an enum's or a union's }, #retired after struct
+#stable after an enum's or a union's }, a struct's ids
 ================================================================================
 
 Quality :: enum { LOW; HIGH } #stable(0x9008_C480_8B48_8945)
 Shape :: union { circle: f64; none } #stable
-Save :: struct #retired(4, 7) {
-    name: string ⌈id: 1⌋
+Save :: struct #3 #retired(2) {
+    name: string #1
+    level: i64 = 4 #3 ⌈skip⌋
 }
 
 --------------------------------------------------------------------------------
@@ -697,18 +698,25 @@ Save :: struct #retired(4, 7) {
     (identifier)
     (struct_type
       (directive
+        (directive_name))
+      (directive
         (directive_name)
         (arguments
-          (number)
           (number)))
       (block
         (variable_declaration
           (identifier)
           (identifier)
+          (directive
+            (directive_name)))
+        (variable_declaration
+          (identifier)
+          (identifier)
+          (number)
+          (directive
+            (directive_name))
           (notes
-            (named_argument
-              (identifier)
-              (number))))))))
+            (identifier)))))))
 
 ================================================================================
 A #notice after a declaration: a library's, a module's, a procedure's, a type's, a constant's
