@@ -105,10 +105,11 @@ module.exports = grammar({
 
     _names: $ => sep1(seq(optional('*'), choice($.identifier, alias('unreachable', $.identifier), $.operator_name, $.qualified_name)), ','),
 
-    // operator+, operator==, operator«», operator[], operator?: an operator's procedure.
+    // operator+, operator==, operator«», operator[] (and operator[]*,
+    // operator[]=), operator?: an operator's procedure.
     operator_name: _ => token(seq('operator', choice(
       '+', '-', '*', '/', '%', '==', '!=', '<', '<=', '>', '>=', '&', '|', '~', '<<', '>>', '!',
-      '«»', '[]', '?', '=', '%%', '++', '--', '<<<', '>>>',
+      '«»', '[]', '[]*', '[]=', '?', '=', '%%', '++', '--', '<<<', '>>>',
     ))),
 
     // name :: value, and name : type : value; a distinct type's
@@ -225,7 +226,8 @@ module.exports = grammar({
       $.fail_test,
     ),
 
-    // x := f(), and a pool's slot, *c: in chunks[h] (or c: T in ...).
+    // x := f(), and an element that may not be there, *c: in chunks[h] (or
+    // c: T in ...).
     binding: $ => prec.right(seq(
       field('name', $._names),
       choice(
@@ -476,8 +478,9 @@ module.exports = grammar({
       repeat($.directive),
     )),
 
+    // (-> *value: T, the place an operator[]* or operator[]= gives)
     result: $ => choice(
-      seq(field('name', $.identifier), ':', field('type', $._expression)),
+      seq(optional('*'), field('name', $.identifier), ':', field('type', $._expression)),
       field('type', $._expression),
     ),
 

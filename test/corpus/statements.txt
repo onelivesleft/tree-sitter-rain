@@ -418,6 +418,62 @@ operator+ :: (a: Money, b: Money -> Money) { return ⟨a.cents + b.cents⟩ }
                 (identifier)))))))))
 
 ================================================================================
+The index operators: an element read, its place, and the place to assign
+================================================================================
+
+operator[] :: (grid: Grid, i: i64 -> value: i64)
+operator[]* :: (grid: *Grid, i: i64 -> *value: i64) [absent]
+operator[]= :: (grid: *Grid, i: i64 -> *value: i64)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (constant_declaration
+    (operator_name)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))
+        (parameter
+          (identifier)
+          (identifier))
+        (result
+          (identifier)
+          (identifier)))))
+  (constant_declaration
+    (operator_name)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (unary_expression
+            (identifier)))
+        (parameter
+          (identifier)
+          (identifier))
+        (result
+          (identifier)
+          (identifier)))
+      (fail_states
+        (fail_state
+          (identifier)))))
+  (constant_declaration
+    (operator_name)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (unary_expression
+            (identifier)))
+        (parameter
+          (identifier)
+          (identifier))
+        (result
+          (identifier)
+          (identifier))))))
+
+================================================================================
 A flags enum of more than 64 flags, in u64s
 ================================================================================
 
