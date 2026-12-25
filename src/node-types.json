@@ -178,6 +178,10 @@
         "named": true
       },
       {
+        "type": "program_type",
+        "named": true
+      },
+      {
         "type": "return_statement",
         "named": true
       },

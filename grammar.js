@@ -94,6 +94,9 @@ module.exports = grammar({
       $.block,
       $.arena_block,
       $.preset,
+      // (a program's declaration with no name of its own: program { ... }. Only
+      // a file's top level has one, but saying so doubles the parser.)
+      $.program_type,
     ),
 
     block: $ => seq('{', repeat(choice($._statement, $._terminator)), '}'),

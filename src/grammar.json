@@ -148,6 +148,10 @@
         {
           "type": "SYMBOL",
           "name": "preset"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "program_type"
         }
       ]
     },

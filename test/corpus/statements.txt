@@ -249,6 +249,42 @@ x64 :: module {
             (identifier)))))))
 
 ================================================================================
+A program's declaration with no name of its own
+================================================================================
+
+program { rain: "0.1.0" }
+
+#libc program {
+    release { mode: .RELEASE }
+}
+program = linked(VERTEX)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (program_type
+    (block
+      (variable_declaration
+        (identifier)
+        (string
+          (string_content)))))
+  (program_type
+    (block
+      (preset
+        (identifier)
+        (block
+          (variable_declaration
+            (identifier)
+            (enum_value
+              (identifier)))))))
+  (assignment
+    (identifier)
+    (call_expression
+      (identifier)
+      (arguments
+        (identifier)))))
+
+================================================================================
 A switch, its cases its body
 ================================================================================
 
