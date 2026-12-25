@@ -10,6 +10,8 @@
 // - here-strings, #"END at a line's end, the lines, then a line starting
 //   END"#: they end at their name.
 // - block comments, /* ... */, which nest.
+// - words that are names too (program, module, with, operator+): the keyword,
+//   or an operator's name, only where what follows says so.
 //
 // Strings open inside an interpolation inside a string are a stack, kept
 // in the scanner's state.
@@ -34,6 +36,7 @@ enum TokenType {
   INTERFACE_KEYWORD,
   WITH_KEYWORD,
   STRING_CONTENT,
+  OPERATOR_NAME,
   ERROR_SENTINEL,
 };
 
@@ -82,8 +85,9 @@ static void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 static bool is_name_start(int32_t c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_'; }
 static bool is_name(int32_t c) { return is_name_start(c) || (c >= '0' && c <= '9'); }
 
-// «, as UTF-8 is read: the code point.
+// « and », as UTF-8 is read: the code points.
 #define GUILLEMET_OPEN 0xAB
+#define GUILLEMET_CLOSE 0xBB
 
 // program, module and shader are names too (program := ..., module: Handle):
 // each is the keyword only where its type begins, the word then a { (or a
@@ -126,6 +130,28 @@ static bool scan_with(TSLexer *lexer) {
     while (lexer->lookahead == ' ' || lexer->lookahead == '\t') { advance(lexer); }
   }
   return is_name_start(lexer->lookahead);
+}
+
+// operator+, operator==, operator[]*, operator«»: an operator's procedure's
+// name only where its :: follows, as rain's parser has it: else operator is a
+// name (operator= 1, if operator== wanted, operator :: 5).
+static bool scan_operator_name(TSLexer *lexer) {
+  for (const char *c = "operator"; *c; c++) {
+    if (lexer->lookahead != *c) { return false; }
+    advance(lexer);
+  }
+  unsigned symbols = 0;
+  while (lexer->lookahead == GUILLEMET_OPEN || lexer->lookahead == GUILLEMET_CLOSE ||
+         (lexer->lookahead > 0 && lexer->lookahead < 128 && strchr("+-*/%=!<>&|~[]?", (int)lexer->lookahead))) {
+    advance(lexer);
+    symbols++;
+  }
+  if (symbols == 0 || symbols > 3) { return false; }   // (operator<<<, operator[]= are the longest)
+  lexer->mark_end(lexer);
+  while (lexer->lookahead == ' ' || lexer->lookahead == '\t') { advance(lexer); }
+  if (lexer->lookahead != ':') { return false; }
+  advance(lexer);
+  return lexer->lookahead == ':';
 }
 
 // After a line's end: does the next line go on with else, #else or #elseif?
@@ -345,6 +371,10 @@ bool tree_sitter_rain_external_scanner_scan(void *payload, TSLexer *lexer, const
   if (lexer->lookahead == 'w' && valid[WITH_KEYWORD] && scan_with(lexer)) {
     lexer->result_symbol = WITH_KEYWORD;
     return true;
+  }
+  if (lexer->lookahead == 'o' && valid[OPERATOR_NAME]) {
+    lexer->result_symbol = OPERATOR_NAME;
+    return scan_operator_name(lexer);
   }
 
   if (lexer->lookahead == '#' && (valid[RAW_STRING_START] || valid[HERE_STRING_START])) {

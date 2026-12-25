@@ -325,6 +325,10 @@
         {
           "type": "_expression",
           "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
         }
       ]
     }
@@ -1090,7 +1094,23 @@
           "named": true
         },
         {
+          "type": "defer_statement",
+          "named": true
+        },
+        {
           "type": "fail_statement",
+          "named": true
+        },
+        {
+          "type": "for_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "loop_statement",
           "named": true
         },
         {
@@ -1103,6 +1123,10 @@
         },
         {
           "type": "variable_declaration",
+          "named": true
+        },
+        {
+          "type": "while_statement",
           "named": true
         },
         {
@@ -1504,7 +1528,23 @@
             "named": true
           },
           {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
             "type": "fail_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
             "named": true
           },
           {
@@ -1517,6 +1557,10 @@
           },
           {
             "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           },
           {
@@ -1561,6 +1605,10 @@
         "types": [
           {
             "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "if_statement",
             "named": true
           }
         ]
@@ -1649,11 +1697,23 @@
             "named": true
           },
           {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
             "type": "fail_statement",
             "named": true
           },
           {
+            "type": "for_statement",
+            "named": true
+          },
+          {
             "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
             "named": true
           },
           {
@@ -1666,6 +1726,10 @@
           },
           {
             "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           },
           {
@@ -1725,7 +1789,23 @@
             "named": true
           },
           {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
             "type": "fail_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
             "named": true
           },
           {
@@ -1738,6 +1818,10 @@
           },
           {
             "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           },
           {
@@ -3505,7 +3589,23 @@
             "named": true
           },
           {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
             "type": "fail_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
             "named": true
           },
           {
@@ -3518,6 +3618,10 @@
           },
           {
             "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           },
           {

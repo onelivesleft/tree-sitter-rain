@@ -23,7 +23,8 @@ It parses every file of 'rain's repository but the tests of what isn't
   string.
 - `program`, `module` and `shader` are names too (`program := ...`): each is
   the keyword only where its type begins, the word then a `{` (or a
-  module's parameters' `(`).
+  module's parameters' `(`). So is `operator`: `operator+` is an operator's
+  procedure only where its `::` follows.
 
 ## Building it
 

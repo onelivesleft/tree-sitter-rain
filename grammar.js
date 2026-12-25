@@ -44,6 +44,10 @@ module.exports = grammar({
     $._interface_keyword,
     $._with_keyword,
     $.string_content,
+    // operator+, operator==, operator«», operator[] (and operator[]*,
+    // operator[]=), operator?: an operator's procedure, where :: follows (else
+    // operator is a name: operator= 1, if operator== wanted).
+    $.operator_name,
     $._error_sentinel,
   ],
 
@@ -107,13 +111,6 @@ module.exports = grammar({
     arena: $ => seq('`', field('name', $.identifier), repeat(seq(token.immediate('.'), alias(token.immediate(/[A-Za-z_][A-Za-z0-9_]*/), $.identifier)))),
 
     _names: $ => sep1(seq(optional('*'), choice($.identifier, alias('unreachable', $.identifier), $.operator_name, $.qualified_name)), ','),
-
-    // operator+, operator==, operator«», operator[] (and operator[]*,
-    // operator[]=), operator?: an operator's procedure.
-    operator_name: _ => token(seq('operator', choice(
-      '+', '-', '*', '/', '%', '==', '!=', '<', '<=', '>', '>=', '&', '|', '~', '<<', '>>', '!',
-      '«»', '[]', '[]*', '[]=', '?', '=', '%%', '++', '--', '<<<', '>>>',
-    ))),
 
     // name :: value, and name : type : value; a distinct type's
     // #base_operators(+, -) after its base; and a #notice after its value (a
@@ -195,7 +192,7 @@ module.exports = grammar({
         ),
         field('condition', $.switch),
       ),
-      optional(seq('else', field('alternative', choice($.if_statement, $.block, $._then)))),
+      optional(seq('else', field('alternative', choice($.block, $._then)))),
     )),
 
     switch: $ => prec.right(seq(
@@ -207,6 +204,8 @@ module.exports = grammar({
       $.case_block,
     )),
 
+    // A body with no braces: any statement but a block (an else after an if
+    // that's one is the inner if's here; rain asks for braces).
     _then: $ => choice(
       $._expression,
       $.return_statement,
@@ -219,6 +218,11 @@ module.exports = grammar({
       $.yield_statement,
       $.with_statement,
       $.unreachable_statement,
+      $.if_statement,
+      $.while_statement,
+      $.loop_statement,
+      $.for_statement,
+      $.defer_statement,
     ),
 
     // a condition, or a call's results bound (if x := f()), then what fails
@@ -268,8 +272,19 @@ module.exports = grammar({
       'for',
       optional('<'),
       optional(seq(field('name', $._names), ':')),
-      field('over', $._expression),
+      field('over', choice($._expression, alias($.if_value, $.if_statement))),
       field('body', $._body),
+    ),
+
+    // What a for goes over, given by an if: for l: if shrunk then glyph else
+    // pieces { ... }. (An if_statement there, whose branches are statements,
+    // makes the parser 107,000 lines longer.)
+    if_value: $ => seq(
+      'if',
+      field('condition', $._condition),
+      choice(field('consequence', $.block), seq('then', field('consequence', $._expression))),
+      'else',
+      field('alternative', choice(alias($.if_value, $.if_statement), $.block, $._expression)),
     ),
 
     return_statement: $ => prec.right(seq('return', optional(sep1($._value, ',')))),
@@ -355,7 +370,8 @@ module.exports = grammar({
       seq($.array_type_prefix, field('element', $._expression)),
     )),
 
-    array_type_prefix: $ => seq('[', optional(choice($._expression, '..')), ']'),
+    // [3], [Key], [..], and a size an if gives: [if both then n else 0] i64
+    array_type_prefix: $ => seq('[', optional(choice($._expression, $.if_statement, '..')), ']'),
 
     // T'x and T''x (unchecked).
     cast_expression: $ => prec.right(PREC.cast, seq(

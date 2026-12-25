@@ -1,0 +1,251 @@
+================================================================================
+An if as an array's size
+================================================================================
+
+*made: [if header == .NONE then count else count - 1] T in #arena
+*sizes: [if wide { 4 } else { 2 }] i64
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (binary_expression
+      (unary_expression
+        (array_type_prefix
+          (if_statement
+            (binary_expression
+              (identifier)
+              (enum_value
+                (identifier)))
+            (identifier)
+            (binary_expression
+              (identifier)
+              (number))))
+        (identifier))
+      (directive
+        (directive_name))))
+  (variable_declaration
+    (identifier)
+    (unary_expression
+      (array_type_prefix
+        (if_statement
+          (identifier)
+          (block
+            (expression_statement
+              (number)))
+          (block
+            (expression_statement
+              (number)))))
+      (identifier))))
+
+================================================================================
+An if as what a for goes over
+================================================================================
+
+for l: if side == .SHRUNK then glyph else pieces {
+    add(l)
+}
+for word, i: if a then b else if c then d else e
+    add(word)
+for if a { b } else { c } { }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (for_statement
+    (identifier)
+    (if_statement
+      (binary_expression
+        (identifier)
+        (enum_value
+          (identifier)))
+      (identifier)
+      (identifier))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier))))))
+  (for_statement
+    (identifier)
+    (identifier)
+    (if_statement
+      (identifier)
+      (identifier)
+      (if_statement
+        (identifier)
+        (identifier)
+        (identifier)))
+    (call_expression
+      (identifier)
+      (arguments
+        (identifier))))
+  (for_statement
+    (if_statement
+      (identifier)
+      (block
+        (expression_statement
+          (identifier)))
+      (block
+        (expression_statement
+          (identifier))))
+    (block)))
+
+================================================================================
+An if, a loop or a defer after then, or on the line after an if's or a loop's
+================================================================================
+
+if !changed then if _ := wait(250) is { case timed_out: _ }
+if b == 1 or b == 18 then for *f: c.fitter { take(f) }
+if n == 1 then defer a()
+if a
+    while b { c() }
+else loop { break }
+for x: list
+    if x then y() else z()
+w()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    (unary_expression
+      (identifier))
+    (if_statement
+      (switch
+        (identifier)
+        (call_expression
+          (identifier)
+          (arguments
+            (number)))
+        (case_block
+          (case_clause
+            (identifier)
+            (expression_statement
+              (identifier)))))))
+  (if_statement
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (number))
+      (binary_expression
+        (identifier)
+        (number)))
+    (for_statement
+      (identifier)
+      (member_expression
+        (identifier)
+        (identifier))
+      (block
+        (expression_statement
+          (call_expression
+            (identifier)
+            (arguments
+              (identifier)))))))
+  (if_statement
+    (binary_expression
+      (identifier)
+      (number))
+    (defer_statement
+      (call_expression
+        (identifier)
+        (arguments))))
+  (if_statement
+    (identifier)
+    (while_statement
+      (identifier)
+      (block
+        (expression_statement
+          (call_expression
+            (identifier)
+            (arguments)))))
+    (loop_statement
+      (block
+        (break_statement))))
+  (for_statement
+    (identifier)
+    (identifier)
+    (if_statement
+      (identifier)
+      (call_expression
+        (identifier)
+        (arguments))
+      (call_expression
+        (identifier)
+        (arguments))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments))))
+
+================================================================================
+operator is a name, but where an operator's :: follows
+================================================================================
+
+*operator:= b
+operator= 0x0C00 | c
+if operator== wanted
+    return operator+ 1
+operator== :: (a: T, b: T -> bool)
+operator«» :: (v: T -> text: string)
+operator<<< :: (a: T, b: T -> T)
+operator :: 5
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (identifier))
+  (assignment
+    (identifier)
+    (binary_expression
+      (number)
+      (identifier)))
+  (if_statement
+    (binary_expression
+      (identifier)
+      (identifier))
+    (return_statement
+      (binary_expression
+        (identifier)
+        (number))))
+  (constant_declaration
+    (operator_name)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))
+        (parameter
+          (identifier)
+          (identifier))
+        (result
+          (identifier)))))
+  (constant_declaration
+    (operator_name)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))
+        (result
+          (identifier)
+          (identifier)))))
+  (constant_declaration
+    (operator_name)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))
+        (parameter
+          (identifier)
+          (identifier))
+        (result
+          (identifier)))))
+  (constant_declaration
+    (identifier)
+    (number)))
