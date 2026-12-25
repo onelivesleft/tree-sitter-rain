@@ -4,12 +4,14 @@
   (literal)
   (arguments)
   (parameters)
+  (type_arguments)
+  (type_parameters)
   (notes)
 ] @indent.begin
 
 (case_clause) @indent.begin
 
-["}" ")" "]" "⟩" "⟧" "⌋"] @indent.end @indent.branch
+["}" ")" "]" "⟩" "⦄" "⟧" "⌋"] @indent.end @indent.branch
 
 "case" @indent.branch
 

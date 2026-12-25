@@ -1,8 +1,8 @@
 ================================================================================
-Literals: a struct's in ⟨⟩, an array's in ⟦⟧
+Literals: a struct's in ⦃⦄, an array's in ⟦⟧
 ================================================================================
 
-p: Point = ⟨x: 1, y: 2⟩
+p: Point = ⦃x: 1, y: 2⦄
 three := [3] i64⟦1, 2, 3⟧
 names: [] string = ⟦"a", "b"⟧
 greetings := [Greeting] string⟦A: "Hello", B: "Hey"⟧
@@ -82,3 +82,44 @@ grid: [2] [2] i64 = ⟦
       (literal
         (number)
         (number)))))
+
+================================================================================
+Types with parameters: in ⟨⟩, a literal of one after them
+================================================================================
+
+ages: Table⟨string, i64⟩ = ⦃⦄
+half := Math.Vector2⟨f32⟩⦃0.5, 1⦄
+t: Thread⟨-> i64⟩ [bad] = ⦃⦄
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (parameterised_type
+      (identifier)
+      (type_arguments
+        (identifier)
+        (identifier)))
+    (literal))
+  (variable_declaration
+    (identifier)
+    (literal
+      (parameterised_type
+        (member_expression
+          (identifier)
+          (identifier))
+        (type_arguments
+          (identifier)))
+      (number)
+      (number)))
+  (variable_declaration
+    (identifier)
+    (index_expression
+      (parameterised_type
+        (identifier)
+        (type_arguments
+          (result
+            (identifier))))
+      (identifier))
+    (literal)))

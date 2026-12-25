@@ -15,7 +15,7 @@ It parses every file of 'rain's repository but the tests of what isn't
   goes on. The external scanner ([src/scanner.c](src/scanner.c)) gives the
   line's end only where a statement can end there, and not before an
   `else` (or `#else`, `#elseif`) that goes on the statement.
-- Types are expressions, as rain's are (`[3] i64`, `^T`, `Holder(f32)`,
+- Types are expressions, as rain's are (`[3] i64`, `^T`, `Holder⟨f32⟩`,
   `struct { ... }`), so a declaration's type is any expression.
 - Raw strings (`#"..."#`, `##"..."##`), here-strings (`#"END` ... `END"#`)
   and block comments, which nest, are the scanner's; so is a string's text,

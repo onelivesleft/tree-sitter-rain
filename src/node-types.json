@@ -80,6 +80,10 @@
         "named": true
       },
       {
+        "type": "parameterised_type",
+        "named": true
+      },
+      {
         "type": "parenthesized_expression",
         "named": true
       },
@@ -297,10 +301,6 @@
         },
         {
           "type": "named_argument",
-          "named": true
-        },
-        {
-          "type": "result",
           "named": true
         },
         {
@@ -783,6 +783,10 @@
             "named": true
           },
           {
+            "type": "parameterised_type",
+            "named": true
+          },
+          {
             "type": "parenthesized_expression",
             "named": true
           },
@@ -1174,6 +1178,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parameterised_type",
             "named": true
           },
           {
@@ -1851,6 +1859,10 @@
             "named": true
           },
           {
+            "type": "parameterised_type",
+            "named": true
+          },
+          {
             "type": "parenthesized_expression",
             "named": true
           },
@@ -2092,6 +2104,10 @@
             "named": true
           },
           {
+            "type": "parameterised_type",
+            "named": true
+          },
+          {
             "type": "parenthesized_expression",
             "named": true
           },
@@ -2255,6 +2271,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parameterised_type",
             "named": true
           },
           {
@@ -2468,6 +2488,120 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "parameterised_type",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_arguments",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "count",
+            "named": true
+          },
+          {
+            "type": "dereference_expression",
+            "named": true
+          },
+          {
+            "type": "directive",
+            "named": true
+          },
+          {
+            "type": "enum_type",
+            "named": true
+          },
+          {
+            "type": "enum_value",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "here_string",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "import",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parameterised_type",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "procedure",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "struct_type",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "union_type",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -2935,7 +3069,7 @@
         "required": false,
         "types": [
           {
-            "type": "parameters",
+            "type": "type_parameters",
             "named": true
           }
         ]
@@ -3003,6 +3137,60 @@
       "types": [
         {
           "type": "case_block",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_arguments",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "_expression",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "compile_if",
+          "named": true
+        },
+        {
+          "type": "fail_test",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "named_argument",
+          "named": true
+        },
+        {
+          "type": "result",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_parameters",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "parameter",
           "named": true
         }
       ]
@@ -3115,7 +3303,7 @@
         "required": false,
         "types": [
           {
-            "type": "parameters",
+            "type": "type_parameters",
             "named": true
           }
         ]
@@ -3989,6 +4177,14 @@
   },
   {
     "type": "⟩",
+    "named": false
+  },
+  {
+    "type": "⦃",
+    "named": false
+  },
+  {
+    "type": "⦄",
     "named": false
   }
 ]

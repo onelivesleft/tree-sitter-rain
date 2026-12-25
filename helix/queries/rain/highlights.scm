@@ -4,7 +4,7 @@
 ;- punctuation and operators
 
 (interpolation ["«" "»"] @punctuation.special)
-["(" ")" "[" "]" "{" "}" "⟨" "⟩" "⟦" "⟧" "⌈" "⌋"] @punctuation.bracket
+["(" ")" "[" "]" "{" "}" "⟨" "⟩" "⦃" "⦄" "⟦" "⟧" "⌈" "⌋"] @punctuation.bracket
 ["," ";" ":" "."] @punctuation.delimiter
 
 [

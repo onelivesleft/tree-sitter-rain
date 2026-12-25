@@ -4,7 +4,7 @@
  * Statements end at a line's end (the external scanner's _newline, which
  * it gives only where a statement can end: inside brackets, or after an
  * operator still wanting its operand, a line goes on), or at a ';'. Types
- * are expressions, as rain's are ([3] i64, ^T, Holder(f32), struct {...}),
+ * are expressions, as rain's are ([3] i64, ^T, Holder⟨f32⟩, struct {...}),
  * so a declaration's type is any expression. Raw strings (#"..."#,
  * ##"..."##) and here-strings (#"END ... END"#) are the scanner's, as their
  * ends depend on how they began; «...» interpolates in every string.
@@ -380,6 +380,7 @@ module.exports = grammar({
       $.literal,
       $.parenthesized_expression,
       $.call_expression,
+      $.parameterised_type,
       $.index_expression,
       $.member_expression,
       $.dereference_expression,
@@ -396,8 +397,12 @@ module.exports = grammar({
 
     call_expression: $ => prec(PREC.postfix, seq(field('function', $._primary), field('arguments', $.arguments))),
 
-    // (and a procedure type's results, Thread(-> i64))
-    arguments: $ => seq('(', sep(choice($._value, $.named_argument, $.spread, $.inline_procedure), ','), optional(seq('->', sep($.result, ','))), ')'),
+    arguments: $ => seq('(', sep(choice($._value, $.named_argument, $.spread, $.inline_procedure), ','), ')'),
+
+    // Vector2⟨f32⟩, Table⟨string, i64⟩: a type with its parameters given; and
+    // a thread's, by what its join gives, Thread⟨-> i64⟩
+    parameterised_type: $ => prec(PREC.postfix, seq(field('type', $._primary), field('arguments', $.type_arguments))),
+    type_arguments: $ => seq('⟨', sep(choice($._value, $.named_argument), ','), optional(seq('->', sep($.result, ','))), '⟩'),
 
     // (a, b) { a.age < b.age }: a procedure written where it's given, its
     // parameters' types the procedure type's it's given for
@@ -430,11 +435,11 @@ module.exports = grammar({
     // .NAME, an enum's value; .name(value), a union's.
     enum_value: $ => prec(PREC.postfix + 1, seq('.', field('name', $.identifier))),
 
-    // ⟨...⟩, or T⟨...⟩; an array's or a view's elements ⟦...⟧, or T⟦...⟧
+    // ⦃...⦄, or T⦃...⦄; an array's or a view's elements ⟦...⟧, or T⟦...⟧
     literal: $ => prec(PREC.postfix, seq(
       optional(field('type', $._primary)),
       choice(
-        seq('⟨', sep(choice($._value, $.named_argument), ','), '⟩'),
+        seq('⦃', sep(choice($._value, $.named_argument), ','), '⦄'),
         seq('⟦', sep(choice($._value, $.named_argument), ','), '⟧'),
       ),
     )),
@@ -458,6 +463,9 @@ module.exports = grammar({
       optional(seq('->', sep($.result, ','))),
       ')',
     ),
+
+    // struct⟨T: Type, N: i64 = 4⟩: the parameters a struct's type takes.
+    type_parameters: $ => seq('⟨', sep($.parameter, ','), '⟩'),
 
     // name: T, with its directives after its type (#into list, #kept,
     // #reference) and before its default, as rain reads them.
@@ -490,7 +498,7 @@ module.exports = grammar({
 
     struct_type: $ => prec.right(seq(
       'struct',
-      optional(field('parameters', $.parameters)),
+      optional(field('parameters', $.type_parameters)),
       repeat(choice($.directive, $.c_directive)),
       optional(seq(
         field('bases', sep1(choice($.identifier, $.qualified_name), ',')),
@@ -501,12 +509,12 @@ module.exports = grammar({
 
     qualified_name: $ => seq(field('module', $.identifier), '.', field('name', $.identifier)),
 
-    // union { ... }, union(T: Type) { ... }, and a narrowed union, some of
+    // union { ... }, union⟨T: Type⟩ { ... }, and a narrowed union, some of
     // another's variants: union Event { key_down; typed }
     union_type: $ => prec.right(seq(
       'union',
       optional(field('base', choice($.identifier, $.qualified_name))),
-      optional(field('parameters', $.parameters)),
+      optional(field('parameters', $.type_parameters)),
       repeat($.directive),
       field('body', $.block),
       optional($.stable),
@@ -595,7 +603,7 @@ module.exports = grammar({
       '««',
     )),
 
-    // «value» or «value, ⟨options⟩»
+    // «value» or «value, ⦃options⦄»
     interpolation: $ => seq('«', field('value', $._value), optional(seq(',', field('options', $._expression))), '»'),
 
     raw_string: $ => seq($._raw_string_start, repeat(choice($.raw_string_content, $.interpolation)), $._raw_string_end),
