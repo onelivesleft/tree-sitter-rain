@@ -133,8 +133,9 @@ static bool scan_with(TSLexer *lexer) {
 }
 
 // operator+, operator==, operator[]*, operator«»: an operator's procedure's
-// name only where its :: follows, as rain's parser has it: else operator is a
-// name (operator= 1, if operator== wanted, operator :: 5).
+// name only where its :: follows, as rain's lexer has it. Any other operator
+// is an error of rain's (it can't be a name), read here as a name so that the
+// rest of the file still parses.
 static bool scan_operator_name(TSLexer *lexer) {
   for (const char *c = "operator"; *c; c++) {
     if (lexer->lookahead != *c) { return false; }

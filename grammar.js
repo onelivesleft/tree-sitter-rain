@@ -45,8 +45,8 @@ module.exports = grammar({
     $._with_keyword,
     $.string_content,
     // operator+, operator==, operator«», operator[] (and operator[]*,
-    // operator[]=), operator?: an operator's procedure, where :: follows (else
-    // operator is a name: operator= 1, if operator== wanted).
+    // operator[]=), operator?: an operator's procedure, where :: follows (any
+    // other operator is rain's error, read here as a name).
     $.operator_name,
     $._error_sentinel,
   ],

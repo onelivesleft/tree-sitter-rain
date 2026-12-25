@@ -181,17 +181,17 @@ w()
       (arguments))))
 
 ================================================================================
-operator is a name, but where an operator's :: follows
+An operator's name, where its :: follows, and names that only begin as one
 ================================================================================
 
-*operator:= b
-operator= 0x0C00 | c
-if operator== wanted
-    return operator+ 1
+*operators:= b
+operators= 0x0C00 | c
+if operators== wanted
+    return operators+ 1
 operator== :: (a: T, b: T -> bool)
 operator«» :: (v: T -> text: string)
 operator<<< :: (a: T, b: T -> T)
-operator :: 5
+operators :: 5
 
 --------------------------------------------------------------------------------
 
